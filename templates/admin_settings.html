@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}System Settings - Smart Attendance System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2><i class="fas fa-cogs me-2"></i>System Settings</h2>
+        <p class="text-muted">Configure attendance time windows and email schedule</p>
+    </div>
+</div>
+
+<form method="POST" action="{{ url_for('admin_settings') }}">
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-clock me-2"></i>Morning Session</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="morning_start" class="form-label">Start Time</label>
+                        <input type="time" class="form-control" id="morning_start" name="morning_start" value="{{ settings.morning_start }}">
+                    </div>
+                    <div class="mb-3">
+                        <label for="morning_end" class="form-label">End Time</label>
+                        <input type="time" class="form-control" id="morning_end" name="morning_end" value="{{ settings.morning_end }}">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-moon me-2"></i>Evening Session</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="evening_start" class="form-label">Start Time</label>
+                        <input type="time" class="form-control" id="evening_start" name="evening_start" value="{{ settings.evening_start }}">
+                    </div>
+                    <div class="mb-3">
+                        <label for="evening_end" class="form-label">End Time</label>
+                        <input type="time" class="form-control" id="evening_end" name="evening_end" value="{{ settings.evening_end }}">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-envelope me-2"></i>Morning Email Schedule</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="mb-3">
+                                <label for="morning_email_hour" class="form-label">Hour (0-23)</label>
+                                <input type="number" class="form-control" id="morning_email_hour" name="morning_email_hour" min="0" max="23" value="{{ settings.morning_email_hour }}">
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="mb-3">
+                                <label for="morning_email_minute" class="form-label">Minute (0-59)</label>
+                                <input type="number" class="form-control" id="morning_email_minute" name="morning_email_minute" min="0" max="59" value="{{ settings.morning_email_minute }}">
+                            </div>
+                        </div>
+                    </div>
+                    <small class="text-muted">Morning absentee alert will be sent at this time (IST)</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-envelope me-2"></i>Evening Email Schedule</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="mb-3">
+                                <label for="evening_email_hour" class="form-label">Hour (0-23)</label>
+                                <input type="number" class="form-control" id="evening_email_hour" name="evening_email_hour" min="0" max="23" value="{{ settings.evening_email_hour }}">
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="mb-3">
+                                <label for="evening_email_minute" class="form-label">Minute (0-59)</label>
+                                <input type="number" class="form-control" id="evening_email_minute" name="evening_email_minute" min="0" max="59" value="{{ settings.evening_email_minute }}">
+                            </div>
+                        </div>
+                    </div>
+                    <small class="text-muted">Final attendance report will be sent at this time (IST)</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary btn-lg">
+                <i class="fas fa-save me-2"></i>Save Settings
+            </button>
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary btn-lg ms-2">
+                <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+            </a>
+        </div>
+    </div>
+</form>
+{% endblock %}

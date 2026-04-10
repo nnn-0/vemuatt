@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Attendance System - UI Preview (All Screens)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --primary: #2563EB;
+            --primary-dark: #1D4ED8;
+            --primary-light: #3B82F6;
+            --primary-bg: #EFF6FF;
+            --accent: #0EA5E9;
+            --accent-green: #10B981;
+            --accent-green-light: #D1FAE5;
+            --accent-amber: #F59E0B;
+            --accent-amber-light: #FEF3C7;
+            --danger: #EF4444;
+            --danger-light: #FEE2E2;
+            --bg-white: #FFFFFF;
+            --bg-light: #F8FAFC;
+            --bg-gray: #F1F5F9;
+            --text-dark: #0F172A;
+            --text-mid: #475569;
+            --text-light: #94A3B8;
+            --border: #E2E8F0;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.04);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.04);
+            --radius: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .preview-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #7C3AED 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .preview-header h1 { font-size: 2rem; font-weight: 800; margin-bottom: 8px; }
+        .preview-header p { opacity: 0.85; font-size: 1rem; }
+
+        .screen-nav {
+            background: var(--bg-white);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 20px;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .screen-nav button {
+            padding: 8px 16px;
+            border: 1px solid var(--border);
+            background: var(--bg-white);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--text-mid);
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+        .screen-nav button.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .screen-nav button:hover:not(.active) {
+            background: var(--primary-bg);
+            color: var(--primary);
+        }
+
+        .screen-section {
+            display: none;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .screen-section.active { display: block; }
+        .screen-section.wide { max-width: 900px; }
+
+        .phone-frame {
+            background: var(--bg-white);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .status-bar {
+            background: var(--bg-white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .app-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+            background: var(--bg-white);
+            border-bottom: 1px solid var(--border);
+        }
+        .app-nav .brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--primary);
+        }
+        .app-nav .brand i { font-size: 18px; }
+        .app-nav .user-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--text-mid);
+        }
+        .app-nav .user-area .badge {
+            background: var(--primary-bg);
+            color: var(--primary);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .app-nav .logout-btn {
+            background: none;
+            border: none;
+            color: var(--danger);
+            font-size: 13px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .screen-body { padding: 20px; background: var(--bg-light); min-height: 500px; }
+
+        .card {
+            background: var(--bg-white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+        .card-header {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border);
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card-body { padding: 18px; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-success { background: var(--accent-green); color: white; }
+        .btn-warning { background: var(--accent-amber); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--border);
+            color: var(--text-mid);
+        }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+        .btn-block { width: 100%; }
+        .btn-lg { padding: 14px 24px; font-size: 15px; }
+
+        .form-group { margin-bottom: 16px; }
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-mid);
+            margin-bottom: 6px;
+        }
+        .form-input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text-dark);
+            background: var(--bg-white);
+            transition: border-color 0.2s;
+            outline: none;
+        }
+        .form-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+        .form-select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            background: var(--bg-white);
+        }
+
+        textarea.form-input { min-height: 80px; resize: vertical; }
+
+        .alert {
+            padding: 14px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .alert i { margin-top: 2px; flex-shrink: 0; }
+        .alert-success { background: var(--accent-green-light); color: #065F46; }
+        .alert-warning { background: var(--accent-amber-light); color: #92400E; }
+        .alert-danger { background: var(--danger-light); color: #991B1B; }
+        .alert-info { background: var(--primary-bg); color: var(--primary); }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .stat-card {
+            background: var(--bg-white);
+            border-radius: var(--radius);
+            padding: 16px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+        .stat-card .stat-icon { font-size: 20px; margin-bottom: 6px; }
+        .stat-card .stat-value { font-size: 22px; font-weight: 800; }
+        .stat-card .stat-label { font-size: 11px; color: var(--text-light); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 14px 10px;
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-mid);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+        .action-btn i { font-size: 20px; }
+        .action-btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+        .action-btn.blue i { color: var(--primary); }
+        .action-btn.green i { color: var(--accent-green); }
+        .action-btn.amber i { color: var(--accent-amber); }
+        .action-btn.red i { color: var(--danger); }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        th { background: var(--bg-gray); font-weight: 600; color: var(--text-mid); text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px; }
+        th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+        tr:last-child td { border-bottom: none; }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .badge-green { background: var(--accent-green-light); color: #065F46; }
+        .badge-amber { background: var(--accent-amber-light); color: #92400E; }
+        .badge-red { background: var(--danger-light); color: #991B1B; }
+        .badge-blue { background: var(--primary-bg); color: var(--primary); }
+
+        .divider { height: 1px; background: var(--border); margin: 16px 0; }
+
+        .location-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #7C3AED 100%);
+            padding: 40px 20px;
+            text-align: center;
+            color: white;
+            min-height: 480px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .location-hero .icon-pulse {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+            animation: pulse-ring 2s ease-in-out infinite;
+        }
+        @keyframes pulse-ring {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.3); }
+            50% { box-shadow: 0 0 0 15px rgba(255,255,255,0); }
+        }
+        .location-hero h2 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+        .location-hero p { opacity: 0.8; font-size: 14px; }
+        .location-hero .college-badge {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 14px 24px;
+            border-radius: var(--radius);
+            margin: 20px 0;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .location-hero .college-badge h4 { font-size: 15px; margin-bottom: 2px; }
+        .location-hero .college-badge p { font-size: 12px; opacity: 0.7; margin: 0; }
+
+        .outside-status {
+            background: rgba(245,158,11,0.15);
+            border: 1px solid rgba(245,158,11,0.3);
+            padding: 12px 18px;
+            border-radius: 10px;
+            color: #FEF3C7;
+            font-size: 14px;
+            font-weight: 500;
+            margin: 16px 0;
+        }
+
+        .inside-status {
+            background: rgba(16,185,129,0.15);
+            border: 1px solid rgba(16,185,129,0.3);
+            padding: 12px 18px;
+            border-radius: 10px;
+            color: #D1FAE5;
+            font-size: 14px;
+            font-weight: 500;
+            margin: 16px 0;
+        }
+
+        .settings-section { margin-bottom: 20px; }
+        .settings-section h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .settings-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .screen-label {
+            text-align: center;
+            padding: 16px;
+            font-size: 13px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .filter-bar { display: flex; gap: 8px; margin-bottom: 12px; }
+        .filter-btn {
+            padding: 6px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-white);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--text-mid);
+        }
+        .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+    </style>
+</head>
+<body>
+
+<div class="preview-header">
+    <h1><i class="fas fa-user-friends"></i> Smart Attendance System</h1>
+    <p>VEMU Institute of Technology &mdash; All Screens Preview</p>
+</div>
+
+<div class="screen-nav" id="screenNav">
+    <button class="active" onclick="showScreen('location-inside')">Location (Inside)</button>
+    <button onclick="showScreen('location-outside')">Location (Outside)</button>
+    <button onclick="showScreen('login-normal')">Login</button>
+    <button onclick="showScreen('login-permission')">Permission Login</button>
+    <button onclick="showScreen('faculty-normal')">Faculty Dashboard</button>
+    <button onclick="showScreen('faculty-outside')">Faculty (Outside)</button>
+    <button onclick="showScreen('admin-dash')">Admin Dashboard</button>
+    <button onclick="showScreen('admin-settings')">Admin Settings</button>
+    <button onclick="showScreen('admin-leaves')">Leave Requests</button>
+    <button onclick="showScreen('admin-access')">Outside Access Log</button>
+</div>
+
+<!-- ========== SCREEN 1: LOCATION GATE (INSIDE) ========== -->
+<div class="screen-section active" id="screen-location-inside">
+    <div class="phone-frame">
+        <div class="status-bar">
+            <span>9:41 AM</span>
+            <span><i class="fas fa-wifi"></i> <i class="fas fa-signal"></i> <i class="fas fa-battery-full"></i></span>
+        </div>
+        <div class="location-hero">
+            <div class="icon-pulse" style="background:rgba(16,185,129,0.2);">
+                <i class="fas fa-check-circle" style="color:#10B981;"></i>
+            </div>
+            <h2><i class="fas fa-user-friends"></i> Smart Attendance System</h2>
+            <div class="college-badge">
+                <h4><i class="fas fa-university"></i> VEMU Institute of Technology</h4>
+                <p>P. Kothakota, Chittoor District</p>
+            </div>
+            <div class="inside-status">
+                <i class="fas fa-check-circle"></i> Location verified! You are at college premises.
+            </div>
+            <div style="margin-top:16px;">
+                <button class="btn btn-success btn-lg"><i class="fas fa-arrow-right"></i> Proceed to Login</button>
+            </div>
+        </div>
+    </div>
+    <div class="screen-label">Location Gate &mdash; Inside Campus</div>
+</div>
+
+<!-- ========== SCREEN 2: LOCATION GATE (OUTSIDE) ========== -->
+<div class="screen-section" id="screen-location-outside">
+    <div class="phone-frame">
+        <div class="status-bar">
+            <span>9:41 AM</span>
+            <span><i class="fas fa-wifi"></i> <i class="fas fa-signal"></i> <i class="fas fa-battery-full"></i></span>
+        </div>
+        <div class="location-hero">
+            <div class="icon-pulse" style="background:rgba(245,158,11,0.2);">
+                <i class="fas fa-exclamation-triangle" style="color:#F59E0B;"></i>
+            </div>
+            <h2><i class="fas fa-user-friends"></i> Smart Attendance System</h2>
+            <div class="college-badge">
+                <h4><i class="fas fa-university"></i> VEMU Institute of Technology</h4>
+                <p>P. Kothakota, Chittoor District</p>
+            </div>
+            <div class="outside-status">
+                <i class="fas fa-exclamation-triangle"></i> You are outside college premises.
+            </div>
+            <div style="margin-top:16px; display:flex; flex-direction:column; gap:10px;">
+                <button class="btn btn-warning btn-lg"><i class="fas fa-key"></i> Request Permission Access</button>
+                <button class="btn btn-outline" style="color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.3);"><i class="fas fa-redo"></i> Retry Location</button>
+            </div>
+        </div>
+    </div>
+    <div class="screen-label">Location Gate &mdash; Outside Campus (Permission Button)</div>
+</div>
+
+<!-- ========== SCREEN 3: NORMAL LOGIN ========== -->
+<div class="screen-section" id="screen-login-normal">
+    <div class="phone-frame">
+        <div class="status-bar">
+            <span>9:41 AM</span>
+            <span><i class="fas fa-wifi"></i> <i class="fas fa-signal"></i> <i class="fas fa-battery-full"></i></span>
+        </div>
+        <div class="screen-body" style="min-height:auto; padding-top:40px; padding-bottom:40px;">
+            <div class="card" style="max-width:360px; margin:0 auto;">
+                <div class="card-header" style="justify-content:center;">
+                    <i class="fas fa-user-lock" style="color:var(--primary);"></i>
+                    <span style="font-size:18px; font-weight:700;">Login</span>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label class="form-label">Username</label>
+                        <input class="form-input" placeholder="Enter username">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input class="form-input" type="password" placeholder="Enter password">
+                    </div>
+                    <button class="btn btn-primary btn-block btn-lg"><i class="fas fa-sign-in-alt"></i> Login with Password</button>
+                    <div class="divider"></div>
+                    <button class="btn btn-success btn-block btn-lg"><i class="fas fa-fingerprint"></i> Login with Fingerprint</button>
+                </div>
+                <div style="padding:12px 18px; text-align:center; border-top:1px solid var(--border); font-size:12px; color:var(--text-light);">
+                    <i class="fas fa-map-marker-alt"></i> Location verification required - College premises only
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="screen-label">Normal Login (Inside Campus)</div>
+</div>
+
+<!-- ========== SCREEN 4: PERMISSION LOGIN ========== -->
+<div class="screen-section" id="screen-login-permission">
+    <div class="phone-frame">
+        <div class="status-bar">
+            <span>9:41 AM</span>
+            <span><i class="fas fa-wifi"></i> <i class="fas fa-signal"></i> <i class="fas fa-battery-full"></i></span>
+        </div>
+        <div class="screen-body" style="min-height:auto; padding-top:30px; padding-bottom:40px;">
+            <div class="alert alert-warning" style="max-width:360px; margin:0 auto 16px;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div>
+                    <strong>Permission Access Mode</strong><br>
+                    <span style="font-size:12px;">You are logging in from outside campus. Attendance marking will be disabled and you will need to submit a leave/permission request.</span>
+                </div>
+            </div>
+            <div class="card" style="max-width:360px; margin:0 auto;">
+                <div class="card-header" style="justify-content:center; background:var(--accent-amber-light);">
+                    <i class="fas fa-key" style="color:var(--accent-amber);"></i>
+                    <span style="font-size:18px; font-weight:700; color:#92400E;">Permission Login</span>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label class="form-label">Username</label>
+                        <input class="form-input" placeholder="Enter username">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input class="form-input" type="password" placeholder="Enter password">
+                    </div>
+                    <button class="btn btn-warning btn-block btn-lg"><i class="fas fa-key"></i> Login with Permission</button>
+                    <div class="divider"></div>
+                    <button class="btn btn-success btn-block btn-lg"><i class="fas fa-fingerprint"></i> Login with Fingerprint</button>
+                </div>
+                <div style="padding:12px 18px; text-align:center; border-top:1px solid var(--border); font-size:12px; color:var(--accent-amber);">
+                    <i class="fas fa-exclamation-circle"></i> Outside campus - Attendance will be disabled
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="screen-label">Permission Login (Outside Campus) &mdash; With Biometric</div>
+</div>
+
+<!-- ========== SCREEN 5: FACULTY DASHBOARD (NORMAL) ========== -->
+<div class="screen-section" id="screen-faculty-normal">
+    <div class="phone-frame">
+        <div class="status-bar">
+            <span>9:15 AM</span>
+            <span><i class="fas fa-wifi"></i> <i class="fas fa-signal"></i> <i class="fas fa-battery-full"></i></span>
+        </div>
+        <div class="app-nav">
+            <div class="brand"><i class="fas fa-user-friends"></i> Smart Attendance</div>
+            <div class="user-area">
+                <span>Dr. Sharma</span>
+                <button class="logout-btn"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </div>
+        <div class="screen-body">
+            <h3 style="font-size:18px; font-weight:700; margin-bottom:4px;"><i class="fas fa-user-graduate"></i> Faculty Dashboard</h3>
+            <p style="font-size:13px; color:var(--text-light); margin-bottom:16px;">Welcome, Dr. Priya Sharma!</p>
+
+            <div class="alert alert-success">
+                <i class="fas fa-clock"></i>
+                <div><strong>Attendance Window Open!</strong><br><span style="font-size:12px;">You can mark your attendance now</span></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-info-circle" style="color:var(--primary);"></i> Information
+                </div>
+                <div class="card-body" style="font-size:13px;">
+                    <p><strong>Department:</strong> Computer Science</p>
+                    <p><strong>Email:</strong> priya@vemu.org</p>
+                    <p><strong>Current Time:</strong> 9:15 AM IST</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-fingerprint" style="color:var(--accent-green);"></i> Mark Attendance
+                </div>
+                <div class="card-body" style="text-align:center;">
+                    <p style="font-size:13px; color:var(--text-light); margin-bottom:14px;">Choose your method to mark attendance</p>
+                    <button class="btn btn-primary btn-block" style="margin-bottom:10px;"><i class="fas fa-qrcode"></i> Mark with QR Code</button>
+                    <button class="btn btn-warning btn-block"><i class="fas fa-fingerprint"></i> Mark with Fingerprint</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="screen-label">Faculty Dashboard &mdash; Normal (Inside Campus)</div>
+</div>
+
+<!-- ========== SCREEN 6: FACULTY DASHBOARD (OUTSIDE - PERMISSION) ========== -->
+<div class="screen-section" id="screen-faculty-outside">
+    <div class="phone-frame">
+        <div class="status-bar">
+            <span>9:15 AM</span>
+            <span><i class="fas fa-wifi"></i> <i class="fas fa-signal"></i> <i class="fas fa-battery-full"></i></span>
+        </div>
+        <div class="app-nav">
+            <div class="brand"><i class="fas fa-user-friends"></i> Smart Attendance</div>
+            <div class="user-area">
+                <span>Dr. Sharma</span>
+                <button class="logout-btn"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </div>
+        <div class="screen-body">
+            <h3 style="font-size:18px; font-weight:700; margin-bottom:4px;"><i class="fas fa-user-graduate"></i> Faculty Dashboard</h3>
+            <p style="font-size:13px; color:var(--text-light); margin-bottom:16px;">Welcome, Dr. Priya Sharma!</p>
+
+            <div class="alert alert-danger">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                    <strong>Outside Campus Access</strong><br>
+                    <span style="font-size:12px;">You are accessing from outside college premises. Attendance marking is <strong>disabled</strong>. Please submit a leave/permission request below.</span>
+                </div>
+            </div>
+
+            <div class="card" style="border:2px solid var(--accent-amber);">
+                <div class="card-header" style="background:var(--accent-amber-light); color:#92400E;">
+                    <i class="fas fa-file-alt"></i> Submit Leave/Permission Request
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label class="form-label">Request Type</label>
+                        <select class="form-select">
+                            <option>Permission (Short leave)</option>
+                            <option>Sick Leave</option>
+                            <option>Casual Leave</option>
+                            <option>Official Duty</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Reason</label>
+                        <textarea class="form-input" placeholder="Please provide details about your leave/permission request..."></textarea>
+                    </div>
+                    <button class="btn btn-warning btn-block"><i class="fas fa-paper-plane"></i> Submit Request</button>
+                </div>
+            </div>
+
+            <div class="card" style="opacity:0.5; pointer-events:none;">
+                <div class="card-header">
+                    <i class="fas fa-fingerprint" style="color:var(--text-light);"></i> Mark Attendance <span class="badge badge-red" style="margin-left:auto;">Disabled</span>
+                </div>
+                <div class="card-body" style="text-align:center;">
+                    <p style="font-size:13px; color:var(--text-light);">Attendance is disabled for outside campus access</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="screen-label">Faculty Dashboard &mdash; Outside Campus (Attendance Disabled + Leave Form)</div>
+</div>
+
+<!-- ========== SCREEN 7: ADMIN DASHBOARD ========== -->
+<div class="screen-section wide" id="screen-admin-dash">
+    <div class="phone-frame">
+        <div class="status-bar">
+            <span>10:30 AM</span>
+            <span><i class="fas fa-wifi"></i> <i class="fas fa-signal"></i> <i class="fas fa-battery-full"></i></span>
+        </div>
+        <div class="app-nav">
+            <div class="brand"><i class="fas fa-user-friends"></i> Smart Attendance</div>
+            <div class="user-area">
+                <span>admin</span>
+                <span class="badge">Admin</span>
+                <button class="logout-btn"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </div>
+        <div class="screen-body">
+            <h3 style="font-size:18px; font-weight:700; margin-bottom:16px;"><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h3>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="color:var(--primary);"><i class="fas fa-users"></i></div>
+                    <div class="stat-value">24</div>
+                    <div class="stat-label">Total Faculty</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color:var(--accent-green);"><i class="fas fa-check-circle"></i></div>
+                    <div class="stat-value">18</div>
+                    <div class="stat-label">Today's Attendance</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color:var(--accent-amber);"><i class="fas fa-percentage"></i></div>
+                    <div class="stat-value">75%</div>
+                    <div class="stat-label">Attendance Rate</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><i class="fas fa-cogs" style="color:var(--primary);"></i> Quick Actions</div>
+                <div class="card-body">
+                    <div class="action-grid">
+                        <a class="action-btn blue"><i class="fas fa-chalkboard-teacher"></i> Register Faculty</a>
+                        <a class="action-btn green"><i class="fas fa-user-tie"></i> Non-Teaching</a>
+                        <a class="action-btn amber"><i class="fas fa-hard-hat"></i> Register Worker</a>
+                        <a class="action-btn blue"><i class="fas fa-qrcode"></i> Generate QR</a>
+                        <a class="action-btn blue"><i class="fas fa-file-alt"></i> Leave Requests</a>
+                        <a class="action-btn red"><i class="fas fa-map-marker-alt"></i> Outside Access</a>
+                        <a class="action-btn blue"><i class="fas fa-sliders-h"></i> System Settings</a>
+                        <a class="action-btn green"><i class="fas fa-envelope"></i> Send Report</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><i class="fas fa-clock" style="color:var(--primary);"></i> Today's Attendance</div>
+                <div class="card-body" style="padding:0;">
+                    <div class="table-container">
+                        <table>
+                            <thead><tr><th>Name</th><th>Dept</th><th>Time</th><th>Status</th></tr></thead>
+                            <tbody>
+                                <tr><td>Dr. Priya Sharma</td><td>CSE</td><td>9:05 AM</td><td><span class="badge badge-green">Present</span></td></tr>
+                                <tr><td>Prof. Rajan K</td><td>ECE</td><td>9:12 AM</td><td><span class="badge badge-green">Present</span></td></tr>
+                                <tr><td>Dr. Meena L</td><td>MECH</td><td>9:18 AM</td><td><span class="badge badge-green">Present</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="screen-label">Admin Dashboard &mdash; With Leave Requests, Outside Access Log, Settings Buttons</div>
+</div>
+
+<!-- ========== SCREEN 8: ADMIN SETTINGS ========== -->
+<div class="screen-section wide" id="screen-admin-settings">
+    <div class="phone-frame">
+        <div class="status-bar">
+            <span>10:30 AM</span>
+            <span><i class="fas fa-wifi"></i> <i class="fas fa-signal"></i> <i class="fas fa-battery-full"></i></span>
+        </div>
+        <div class="app-nav">
+            <div class="brand"><i class="fas fa-user-friends"></i> Smart Attendance</div>
+            <div class="user-area">
+                <span>admin</span>
+                <span class="badge">Admin</span>
+                <button class="logout-btn"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </div>
+        <div class="screen-body">
+            <h3 style="font-size:18px; font-weight:700; margin-bottom:4px;"><i class="fas fa-cogs"></i> System Settings</h3>
+            <p style="font-size:13px; color:var(--text-light); margin-bottom:16px;">Configure attendance time windows and email schedule</p>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-sun" style="color:var(--accent-amber);"></i> Morning Session</div>
+                    <div class="card-body">
+                        <div class="settings-row">
+                            <div class="form-group">
+                                <label class="form-label">Start Time</label>
+                                <input class="form-input" type="time" value="08:00">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">End Time</label>
+                                <input class="form-input" type="time" value="09:20">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-moon" style="color:var(--primary);"></i> Evening Session</div>
+                    <div class="card-body">
+                        <div class="settings-row">
+                            <div class="form-group">
+                                <label class="form-label">Start Time</label>
+                                <input class="form-input" type="time" value="16:00">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">End Time</label>
+                                <input class="form-input" type="time" value="18:00">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-envelope" style="color:var(--accent-amber);"></i> Morning Email</div>
+                    <div class="card-body">
+                        <div class="settings-row">
+                            <div class="form-group">
+                                <label class="form-label">Hour (0-23)</label>
+                                <input class="form-input" type="number" value="9" min="0" max="23">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Minute (0-59)</label>
+                                <input class="form-input" type="number" value="23" min="0" max="59">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-envelope" style="color:var(--primary);"></i> Evening Email</div>
+                    <div class="card-body">
+                        <div class="settings-row">
+                            <div class="form-group">
+                                <label class="form-label">Hour (0-23)</label>
+                                <input class="form-input" type="number" value="18" min="0" max="23">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Minute (0-59)</label>
+                                <input class="form-input" type="number" value="3" min="0" max="59">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top:16px; display:flex; gap:10px;">
+                <button class="btn btn-primary btn-lg"><i class="fas fa-save"></i> Save Settings</button>
+                <button class="btn btn-outline btn-lg"><i class="fas fa-arrow-left"></i> Back to Dashboard</button>
+            </div>
+        </div>
+    </div>
+    <div class="screen-label">Admin Settings &mdash; Configurable Time Windows & Email Schedule</div>
+</div>
+
+<!-- ========== SCREEN 9: ADMIN LEAVE REQUESTS ========== -->
+<div class="screen-section wide" id="screen-admin-leaves">
+    <div class="phone-frame">
+        <div class="status-bar">
+            <span>10:30 AM</span>
+            <span><i class="fas fa-wifi"></i> <i class="fas fa-signal"></i> <i class="fas fa-battery-full"></i></span>
+        </div>
+        <div class="app-nav">
+            <div class="brand"><i class="fas fa-user-friends"></i> Smart Attendance</div>
+            <div class="user-area">
+                <span>admin</span>
+                <span class="badge">Admin</span>
+            </div>
+        </div>
+        <div class="screen-body">
+            <h3 style="font-size:18px; font-weight:700; margin-bottom:4px;"><i class="fas fa-file-alt"></i> Leave/Permission Requests</h3>
+            <p style="font-size:13px; color:var(--text-light); margin-bottom:16px;">Review and manage faculty requests</p>
+
+            <div class="filter-bar">
+                <button class="filter-btn active">Pending</button>
+                <button class="filter-btn">Approved</button>
+                <button class="filter-btn">Denied</button>
+                <button class="filter-btn">All</button>
+            </div>
+
+            <div class="card">
+                <div class="card-body" style="padding:0;">
+                    <div class="table-container">
+                        <table>
+                            <thead><tr><th>Date</th><th>Faculty</th><th>Dept</th><th>Type</th><th>Reason</th><th>Status</th><th>Actions</th></tr></thead>
+                            <tbody>
+                                <tr>
+                                    <td>10 Apr 2026</td>
+                                    <td>Dr. Priya Sharma</td>
+                                    <td>CSE</td>
+                                    <td><span class="badge badge-blue">Permission</span></td>
+                                    <td>Personal work in town, will return by 2 PM</td>
+                                    <td><span class="badge badge-amber">Pending</span></td>
+                                    <td>
+                                        <button class="btn btn-success" style="padding:4px 10px; font-size:12px;"><i class="fas fa-check"></i></button>
+                                        <button class="btn btn-danger" style="padding:4px 10px; font-size:12px;"><i class="fas fa-times"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>10 Apr 2026</td>
+                                    <td>Prof. Rajan K</td>
+                                    <td>ECE</td>
+                                    <td><span class="badge badge-blue">Sick Leave</span></td>
+                                    <td>Unwell, visiting doctor</td>
+                                    <td><span class="badge badge-amber">Pending</span></td>
+                                    <td>
+                                        <button class="btn btn-success" style="padding:4px 10px; font-size:12px;"><i class="fas fa-check"></i></button>
+                                        <button class="btn btn-danger" style="padding:4px 10px; font-size:12px;"><i class="fas fa-times"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="screen-label">Admin &mdash; Leave/Permission Request Management</div>
+</div>
+
+<!-- ========== SCREEN 10: OUTSIDE ACCESS LOG ========== -->
+<div class="screen-section wide" id="screen-admin-access">
+    <div class="phone-frame">
+        <div class="status-bar">
+            <span>10:30 AM</span>
+            <span><i class="fas fa-wifi"></i> <i class="fas fa-signal"></i> <i class="fas fa-battery-full"></i></span>
+        </div>
+        <div class="app-nav">
+            <div class="brand"><i class="fas fa-user-friends"></i> Smart Attendance</div>
+            <div class="user-area">
+                <span>admin</span>
+                <span class="badge">Admin</span>
+            </div>
+        </div>
+        <div class="screen-body">
+            <h3 style="font-size:18px; font-weight:700; margin-bottom:4px;"><i class="fas fa-map-marker-alt"></i> Outside Campus Access Log</h3>
+            <p style="font-size:13px; color:var(--text-light); margin-bottom:16px;">Track faculty logins from outside campus</p>
+
+            <div class="card">
+                <div class="card-body" style="padding:0;">
+                    <div class="table-container">
+                        <table>
+                            <thead><tr><th>Login Time</th><th>Faculty</th><th>Dept</th><th>GPS</th><th>IP</th><th>Warning</th><th>Leave</th></tr></thead>
+                            <tbody>
+                                <tr>
+                                    <td>10 Apr 9:05 AM</td>
+                                    <td>Dr. Priya Sharma</td>
+                                    <td>CSE</td>
+                                    <td>13.29, 79.26</td>
+                                    <td>103.x.x.x</td>
+                                    <td><span class="badge badge-green">Yes</span></td>
+                                    <td><span class="badge badge-amber">Pending</span></td>
+                                </tr>
+                                <tr>
+                                    <td>09 Apr 8:45 AM</td>
+                                    <td>Prof. Rajan K</td>
+                                    <td>ECE</td>
+                                    <td>13.30, 79.11</td>
+                                    <td>49.x.x.x</td>
+                                    <td><span class="badge badge-green">Yes</span></td>
+                                    <td><span class="badge badge-green">Approved</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="screen-label">Admin &mdash; Outside Campus Access Log (GPS, Warning Email, Leave Status)</div>
+</div>
+
+<script>
+function showScreen(id) {
+    document.querySelectorAll('.screen-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.screen-nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById('screen-' + id).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({ top: document.getElementById('screenNav').offsetTop - 10, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
